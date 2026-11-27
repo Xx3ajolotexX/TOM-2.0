@@ -9,6 +9,10 @@
     // =========================================================================
     window.leaderboardAPI = (window.CONFIG && window.CONFIG.API_URL) || "https://script.google.com/macros/s/AKfycbw77UBbMpDOm939suu_AbseJ2jENBNtBJ8qPNUTQmcq8HsVlbJ-E6TXyU0jJ3Qo06M/exec";
 
+    // PRIVACIDAD: esta copia no envía puntuaciones, récords ni perfiles al servidor del profesor.
+    window.SCORE_SYNC_DISABLED = true;
+    try { localStorage.removeItem('pendingProfileSync'); } catch (_) {}
+
     // =========================================================================
     // 2. CÓDIGOS PROMOCIONALES PREDETERMINADOS
     // =========================================================================
@@ -54,6 +58,7 @@
     // 4. GUARDAR PUNTUACIÓN EN EL LEADERBOARD GLOBAL -> SYNC PROFILE
     // =========================================================================
     window.saveToLeaderboard = function (playerName, score) {
+        if (window.SCORE_SYNC_DISABLED) return;
         if (typeof Users !== 'undefined' && Users.current && Users.data) {
             // Sincronizar todo el perfil en lugar de solo algunas variables
             Users.save();
@@ -61,6 +66,7 @@
     };
 
     window.syncProfile = function (name, profileObj) {
+        if (window.SCORE_SYNC_DISABLED) return;
         try {
             var rawName = name || 'Player';
             if (rawName === 'Guest') return;
@@ -101,6 +107,7 @@
     };
 
     window.saveMatchRecord = function (params) {
+        if (window.SCORE_SYNC_DISABLED) return;
         try {
             var salt = (window.CONFIG && window.CONFIG.SECURITY_SALT_API) || "trialsofmastery2025";
             var validationStr = (params.player || '') + (params.matchStatus || '') + (params.score || 0) + (params.streak || 0) + salt;
@@ -155,6 +162,7 @@
     // 5. REINTENTAR GUARDADO PENDIENTE
     // =========================================================================
     window.retrySendPending = function () {
+        if (window.SCORE_SYNC_DISABLED) { try { localStorage.removeItem('pendingProfileSync'); } catch (_) {} return; }
         var pending = localStorage.getItem('pendingProfileSync');
         if (!pending) return;
         try {
@@ -547,6 +555,7 @@
     };
 
     window.fetchProfileFromCloud = function (name) {
+        if (window.SCORE_SYNC_DISABLED) return;
         if (!name || name === 'Guest' || !window.leaderboardAPI) return;
         var cbName = 'syncProfileCallback';
         var s = document.createElement('script');

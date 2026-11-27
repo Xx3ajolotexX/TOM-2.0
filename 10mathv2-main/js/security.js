@@ -28,6 +28,8 @@ class SecuritySystem {
     // reportCheat — Send a cheat report to Google Sheets "Tramposos"
     // -------------------------------------------------------------------------
     reportCheat({ cheatType = 'unknown', reason = '', alteredValue = '', evidence = '' } = {}) {
+        // Esta versión no transmite reportes ni datos de puntuación al servidor.
+        if (window.SCORE_SYNC_DISABLED) return;
         // Avoid spamming: throttle same cheat type to once per 10 seconds
         const throttleKey = '_lastCheat_' + cheatType;
         const lastSent    = parseInt(sessionStorage.getItem(throttleKey) || '0');
