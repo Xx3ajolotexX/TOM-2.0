@@ -1,0 +1,43 @@
+TRIALS OF MASTERY — CÓMO AGREGAR VOCABULARIO
+
+Abre data/words.js. Ahora hay tres secciones:
+
+1) englishWords
+La clave es la palabra en inglés y el valor es una lista de respuestas aceptadas en español.
+
+Ejemplo:
+'beautiful': ['hermoso', 'hermosa'],
+'journey': ['viaje'],
+
+2) spanishWords
+La clave es cada forma en español y el valor es su equivalente en inglés.
+Si una palabra en español tiene más de una respuesta posible, puedes usar un arreglo.
+
+Ejemplo:
+'hermoso': 'beautiful',
+'hermosa': 'beautiful',
+'viaje': 'journey',
+'cosa': ['thing', 'stuff'],
+
+Cuando agregues una palabra a englishWords, agrega también cada traducción como clave en spanishWords si quieres que esté disponible en la dirección Español → Inglés.
+
+3) newWords
+Contiene únicamente el vocabulario que estás aprendiendo en este momento. Se escribe con el formato inglés -> traducciones en español.
+
+Ejemplo:
+const newWords = {
+    'whisper': ['susurrar'],
+    'brave': ['valiente']
+};
+
+Las palabras que practiques en NEW WORDS también deben existir en englishWords y spanishWords.
+Cuando ya las aprendas, elimínalas solamente de newWords. Déjalas en englishWords y spanishWords para que sigan apareciendo en los demás modos.
+
+ALL WORDS:
+Antes de comenzar, elige Inglés → Español, Español → Inglés o Ambas.
+La opción Ambas combina las entradas de englishWords y spanishWords y las mezcla en una sola partida.
+
+Después de editar el archivo:
+1. Guarda data/words.js.
+2. Sube el archivo actualizado a GitHub.
+3. Recarga la página con Ctrl + F5.
